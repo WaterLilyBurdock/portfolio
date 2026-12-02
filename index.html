@@ -812,6 +812,12 @@ window.addEventListener('DOMContentLoaded', () => {
       desc: 'Платформа управления проектами, задачами и финансами на Python (Flet) и SQLite со встроенным AI-ассистентом.',
       category: 'platforms',
       site: 'https://pulseflow-ai-j03v.onrender.com/'
+    },
+    'KRYVION-AI-Homework-Studio': {
+      title: 'KRYVION — AI Homework Studio',
+      desc: 'Веб-платформа и Android APK для автоматизации домашних заданий Top Academy Journal с AI-решением и генерацией ГОСТ-отчётов .docx.',
+      category: 'platforms',
+      site: 'https://kryvion-ai-homework-studio.onrender.com/'
     }
   };
   const GITHUB_CATEGORIES = {
@@ -822,6 +828,8 @@ window.addEventListener('DOMContentLoaded', () => {
     'flet chat': 'platforms',
     'flet coffee': 'platforms',
     'pulseflow ai': 'platforms',
+    'kryvion ai homework studio': 'platforms',
+    'kryvion-ai-homework-studio': 'platforms',
     'zerno': 'sites',
     'sable': 'sites'
   };
@@ -1457,6 +1465,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const key = 'gh:' + user;
     /* Резервный список проектов на случай, если GitHub API не ответит */
     const FALLBACK_REPOS = [
+      { name: 'KRYVION-AI-Homework-Studio', description: 'Веб-платформа и Android APK для автоматизации домашних заданий Top Academy Journal с AI-решением и генерацией ГОСТ-отчётов .docx.', language: 'Python', html_url: 'https://github.com/WaterLilyBurdock/KRYVION-AI-Homework-Studio', homepage: 'https://kryvion-ai-homework-studio.onrender.com/', has_pages: false, default_branch: 'main', pushed_at: '2026-12-02T22:50:00Z' },
       { name: 'PulseFlow-AI', description: 'Платформа управления проектами, задачами и финансами на Python (Flet) и SQLite со встроенным AI-ассистентом.', language: 'Python', html_url: 'https://github.com/WaterLilyBurdock/PulseFlow-AI', homepage: 'https://pulseflow-ai-j03v.onrender.com/', has_pages: false, default_branch: 'main', pushed_at: '2026-12-02T16:37:00Z' },
       { name: 'MODUL', description: '6-страничная EdTech-платформа онлайн-школы', language: 'HTML', html_url: 'https://github.com/WaterLilyBurdock/MODUL', has_pages: true, default_branch: 'main', pushed_at: '2026-11-26T18:28:00Z' },
       { name: 'KUBUS', description: 'Многостраничный сайт музея архитектуры в швейцарской сетке', language: 'HTML', html_url: 'https://github.com/WaterLilyBurdock/KUBUS', has_pages: true, default_branch: 'main', pushed_at: '2026-11-26T18:00:00Z' },
