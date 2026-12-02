@@ -806,6 +806,12 @@ window.addEventListener('DOMContentLoaded', () => {
       desc: '6-страничная EdTech-платформа: Bento-Hero, каталог курсов, интерактивный тренажёр, менторы, кейсы и калькулятор тарифов.',
       category: 'sites',
       cover: 'images/hero-team.jpg'
+    },
+    'PulseFlow-AI': {
+      title: 'PulseFlow AI — CRM и задачи',
+      desc: 'Платформа управления проектами, задачами и финансами на Python (Flet) и SQLite со встроенным AI-ассистентом.',
+      category: 'platforms',
+      site: 'https://pulseflow-ai-j03v.onrender.com/'
     }
   };
   const GITHUB_CATEGORIES = {
@@ -815,6 +821,7 @@ window.addEventListener('DOMContentLoaded', () => {
     'sava lana': 'sites',
     'flet chat': 'platforms',
     'flet coffee': 'platforms',
+    'pulseflow ai': 'platforms',
     'zerno': 'sites',
     'sable': 'sites'
   };
@@ -1450,6 +1457,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const key = 'gh:' + user;
     /* Резервный список проектов на случай, если GitHub API не ответит */
     const FALLBACK_REPOS = [
+      { name: 'PulseFlow-AI', description: 'Платформа управления проектами, задачами и финансами на Python (Flet) и SQLite со встроенным AI-ассистентом.', language: 'Python', html_url: 'https://github.com/WaterLilyBurdock/PulseFlow-AI', homepage: 'https://pulseflow-ai-j03v.onrender.com/', has_pages: false, default_branch: 'main', pushed_at: '2026-12-02T16:37:00Z' },
       { name: 'MODUL', description: '6-страничная EdTech-платформа онлайн-школы', language: 'HTML', html_url: 'https://github.com/WaterLilyBurdock/MODUL', has_pages: true, default_branch: 'main', pushed_at: '2026-11-26T18:28:00Z' },
       { name: 'KUBUS', description: 'Многостраничный сайт музея архитектуры в швейцарской сетке', language: 'HTML', html_url: 'https://github.com/WaterLilyBurdock/KUBUS', has_pages: true, default_branch: 'main', pushed_at: '2026-11-26T18:00:00Z' },
       { name: 'SABLE', description: 'Лендинг-визитка ресторана авторской кухни с прелоадером и SplitText', language: 'HTML', html_url: 'https://github.com/WaterLilyBurdock/SABLE', has_pages: true, default_branch: 'main', pushed_at: '2026-11-26T17:08:00Z' },
@@ -1498,6 +1506,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const pagesCover = r.has_pages ? 'https://' + user.toLowerCase() + '.github.io/' + encodeURIComponent(r.name) + '/cover.png' : '';
       const rawCover = base + 'cover.png';
       const covers = pagesCover ? [pagesCover, rawCover] : [rawCover];
+      const siteUrl = o.site || (/^https?:\/\//.test(r.homepage || '') ? r.homepage : '');
       const el = card(i, {
         title: o.title || title.charAt(0).toUpperCase() + title.slice(1),
         desc: o.desc || r.description || 'Открытый репозиторий на GitHub.',
@@ -1505,15 +1514,21 @@ window.addEventListener('DOMContentLoaded', () => {
         category,
         catLabel: CARD_CATEGORY_LABELS[category] || 'Проект',
         url: r.html_url,
-        site: /^https?:\/\//.test(r.homepage || '') ? r.homepage : '',
+        site: siteUrl,
         covers
       });
-      resolveDemo(r, base, user).then(demo => {
-        if (!demo) return;
+      if (siteUrl) {
         const b = el.querySelector('.project__open');
         b.hidden = false;
-        b.addEventListener('click', () => openProjectWindow(demo));
-      });
+        b.addEventListener('click', () => openProjectWindow(siteUrl));
+      } else {
+        resolveDemo(r, base, user).then(demo => {
+          if (!demo) return;
+          const b = el.querySelector('.project__open');
+          b.hidden = false;
+          b.addEventListener('click', () => openProjectWindow(demo));
+        });
+      }
     });
     animateProjects();
 
